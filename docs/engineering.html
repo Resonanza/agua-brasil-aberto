@@ -113,11 +113,11 @@
     <div class="case-grid">
       <div class="slot"><b>1. Original Data</b>31,363 oil/gas wells (ANP public CSV/shapefiles) and 157,282 groundwater wells (SGB/SIAGAS) across 26 Brazilian states and 44 basins.</div>
       <div class="slot"><b>2. Technical Challenges</b>Inconsistent coordinate precision, mixed basin spelling (accented vs ASCII), legacy 2000s registrations (~75% of SIAGAS), and ~10% approximate coordinates that inflate naive spatial joins.</div>
-      <div class="slot"><b>3. Architecture</b>Deterministic SQLite normalization layer feeding precomputed 1 km spatial triage tables, static CSV exports, and a client-side Leaflet + MarkerCluster web GIS with canvas rendering and client-side haversine radius queries.</div>
-      <div class="slot"><b>4. Implementation</b>Normalized basin taxonomy (44 canonical basins), separated raw vs. strict filters (tubular, precise coords, in-use), and serialized compact coordinate arrays directly into a zero-backend static explorer with CSV export.</div>
-      <div class="slot"><b>5. Validation</b><code>scripts/reproduce_summary.py</code> deterministically verifies all 1,526 rows (1,010 abandoned + 293 injection/disposal across 19 states + 223 ceded wells) against state and basin totals (12/12 checks passing).</div>
+      <div class="slot"><b>3. Architecture</b>Deterministic SQLite normalization layer feeding precomputed 1 km spatial triage tables, static state and basin CSV exports, and a client-side Leaflet web GIS that draws the screening as a 0.25-degree density grid (per-well results on request) with canvas rendering and client-side haversine radius sums.</div>
+      <div class="slot"><b>4. Implementation</b>Normalized basin taxonomy (44 canonical basins), separated raw vs. strict filters (tubular, precise coords, in-use), and serialized a compact grid of per-cell counts directly into a zero-backend static explorer with CSV export of the aggregated cells.</div>
+      <div class="slot"><b>5. Validation</b><code>scripts/reproduce_summary.py</code> deterministically cross-checks the published aggregates of the 1,526 screening records (1,010 abandoned + 293 injection/disposal across 19 states + 223 ceded wells): headline metrics, state and basin totals, and the map density grid (37/37 checks passing).</div>
       <div class="slot lim"><b>6. Limitations</b>1 km proximity is spatial triage, not hydraulic connectivity. Stricter filters narrow 1,303 to ~830 pairs; local verification requires casing, cement, depth, and water sampling.</div>
-      <div class="slot contrib"><b>7. My Technical Contributions</b>Designed schema normalization, epistemic labeling (<code>estimated_screening</code>), strict-vs-broad filter separation, Leaflet MarkerCluster + radius query UI, and automated CSV integrity checks.</div>
+      <div class="slot contrib"><b>7. My Technical Contributions</b>Designed schema normalization, epistemic labeling (<code>estimated_screening</code>), strict-vs-broad filter separation, Leaflet density-grid + radius query UI, and automated CSV integrity checks.</div>
     </div>
   </article>
 

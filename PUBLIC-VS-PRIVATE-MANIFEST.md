@@ -7,7 +7,7 @@ This manifest documents the intentional boundary between what is published in **
 | Asset Category | Included Here | Provenance |
 |---|---|---|
 | National state & basin summaries | `data/national/summary_by_state.csv`, `summary_by_basin.csv` | Derived from public ANP & SGB/SIAGAS catalogs |
-| 1 km proximity screening table | `data/national/oil_wells_near_freshwater_1km.csv` (1,526 rows) | Public ANP coordinates/status x public SIAGAS freshwater records |
+| 1 km proximity screening, aggregated | State and basin counts in the summaries above, plus the 0.25-degree density grid (`MAP_CELLS`) in `docs/index.html`, built by `scripts/build_map_cells.py` | Counts derived from public ANP coordinates/status x public SIAGAS freshwater records |
 | Audited headline metrics & limits | `data/national/headline_metrics.json`, `docs/METHODOLOGY-AND-LIMITS.md` | Verified against `resonanza.db` snapshot (2026-12-24) |
 | Potiguar Acu validation & limits | `data/potiguar-acu/acu_validation_summary.json`, `limites_acu.json` | Public ANP well tops & blind-test validation statistics |
 | Hydrochemistry audit & A03 samples | `data/hydrochemistry/charge_balance_summary.json`, `a03_amostras_filtradas.csv` | Public ANP legacy well PDFs + PHREEQC ion balance checks |
@@ -19,6 +19,7 @@ This manifest documents the intentional boundary between what is published in **
 
 | Private Asset | Why Excluded |
 |---|---|
+| **Per-well 1 km screening table** (1,526 rows: well name, coordinates, status, distance to freshwater) | It is the working base of a commercial service ResonAnza is building, so from this version on it is provided on request instead of being distributed here; only its aggregates are published (checked by `tests/test_release.py`). Versions already published remain under their licence. |
 | **Internal `Orquestra` engine** | Core operational orchestration, local macOS/Azure pipeline, SwiftUI app, web API, and automation belong to ResonAnza's internal tooling. |
 | **Unfiled hardware & sensor IP** | Experimental hardware prototypes and field-station concepts remain private prior to formal patent/IP filing. |
 | **Confidential commercial work** | Company-specific dossiers, commercial outreach, pricing, proposals, private correspondence, and partner notes are never published. |

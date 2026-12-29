@@ -10,7 +10,7 @@ Built and authored by **Vinicius Freire**, founder of **ResonAnza** (architectur
 
 ## Live Interactive Explorer & Figures
 
-- **Live Interactive Real Map & Explorer (EN / PT):** [https://prinny2.github.io/agua-brasil-aberto/](https://prinny2.github.io/agua-brasil-aberto/) — zoomable map of all 1,526 ANP x SIAGAS points + all 76 Barcarena public SIAGAS wells + Paragominas RIMAS gap + Urucuia GRACE footprint, with searchable tables across **26 states**, **44 basins**, and **131 Para municipalities**.
+- **Live Interactive Real Map & Explorer (EN / PT):** [https://prinny2.github.io/agua-brasil-aberto/](https://prinny2.github.io/agua-brasil-aberto/) — zoomable density map of the 1,526 ANP x SIAGAS screening records (counts per 0.25-degree cell, no individual wells; per-well results available on request) + all 76 Barcarena public SIAGAS wells + Paragominas RIMAS gap + Urucuia GRACE footprint, with searchable tables across **26 states**, **44 basins**, and **131 Para municipalities**.
 - **Barcarena & Para Plain-Language Guide & Visual:** `data/regional/para-barcarena-water-plain-guide.md` and `figures/para-barcarena-groundwater-public-data.png` (76 Barcarena public SIAGAS wells: 20-252 m deep, mean pH 5.28, 51% without an aquifer label; Paragominas RIMAS planned 2012; no public installation record).
 - **Shareable National Screening Map:** `figures/brazil-onshore-water-screening-map.png`
 - **Multi-Basin Thermal & Hydrogeochemistry Figures:**
@@ -49,7 +49,6 @@ agua-brasil-aberto/
 │   ├── national/
 │   │   ├── summary_by_state.csv               # All 26 states
 │   │   ├── summary_by_basin.csv               # All 44 basins
-│   │   ├── oil_wells_near_freshwater_1km.csv  # 1,526 public ANP x SIAGAS rows
 │   │   └── headline_metrics.json
 │   ├── potiguar-acu/
 │   │   ├── acu_validation_summary.json
@@ -76,11 +75,14 @@ agua-brasil-aberto/
 │   ├── charge_balance_audit.py                # Standalone ion-balance + calc-Na detector
 │   └── crossing_studies/                      # Sanitized A01 & A03 experimental scripts
 ├── scripts/
-│   ├── reproduce_summary.py                   # Verifies every headline metric from CSVs
+│   ├── reproduce_summary.py                   # Cross-checks headline metrics, state/basin tables and the map density grid
+│   ├── build_map_cells.py                     # Builds the map density grid (needs the private per-well table)
 │   └── audit_release.py                       # Privacy, IP, secret, and path hygiene gate
 └── tests/
     └── test_release.py                        # End-to-end verification suite
 ```
+
+> **Per-well screening table:** from this version on, the per-well ANP x SIAGAS 1 km screening table (1,526 rows) is not distributed in this repository. What is published are its aggregates: `summary_by_state.csv`, `summary_by_basin.csv` and the 0.25-degree density grid drawn on the interactive map. Per-well results are available on request. Versions already published remain under their licence.
 
 ---
 
@@ -102,6 +104,7 @@ Este repositorio abre publicamente os estudos auditados, as bases derivadas por 
 
 - **Escopo:** 31.363 pocos ANP, 157.282 pocos de agua SIAGAS, 1.303 pocos abandonados ou de injecao a ate 1 km de agua doce em 19 estados (~830 no filtro rigido), 223 pocos cedidos para captacao de agua, 8.099 PDFs indexados, 8.134 perfis, 17.856 linhas de analise quimica, 1.858 leituras de BHT em 14 bacias, modelo 3D do Acu (22.232 pontos), GRACE no Urucuia (-36 +/- 16 km3) e lacunas publicas de monitoramento no Para.
 - **Limites explicitos:** proximidade e triagem, nao prova de contaminacao nem ligacao hidraulica; todos os denominadores, filtros e margens de erro estao publicados junto com os dados.
+- **Tabela poco a poco:** a partir desta versao, a tabela poco a poco da triagem ANP x SIAGAS a 1 km (1.526 linhas) nao e distribuida neste repositorio. Ficam publicados os agregados: por estado, por bacia e a grade de densidade de 0,25 grau desenhada no mapa. Resultados poco a poco estao disponiveis sob pedido. As versoes ja publicadas continuam sob a licenca com que sairam.
 - **Licencas:** codigo sob **GNU AGPL-3.0** (`LICENSE-CODE`) e dados/estudos sob **CC BY-SA 4.0** (`LICENSE-DATA`). O motor interno (`Orquestra`), prototipos de hardware sem deposito e materiais comerciais confidenciais permanecem privados.
 
 ---
