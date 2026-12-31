@@ -13,7 +13,7 @@
 
 | Check | Command | Result | Scope |
 |---|---|---|---|
-| Data & Cross-Total Reproduction | `python3 scripts/reproduce_summary.py` | **PASSED (37/37)** | Cross-checks the published aggregates of the 1,526 ANP x SIAGAS screening records (1,010 abandoned + 293 injection across 19 states + 223 ceded): headline metrics, 26 state totals, 44 basin totals and the 136-cell map density grid, plus 3,313 Para SIAGAS wells across 131 municipalities and 76 Barcarena wells. The per-well table is private and is not recomputed here. |
+| Data & Cross-Total Reproduction | `python3 scripts/reproduce_summary.py` | **PASSED (37/37)** | Cross-checks the published aggregates of the 1,526 ANP x SIAGAS screening records (1,010 abandoned + 293 injection across 19 states + 223 ceded): headline metrics, 26 state totals, 44 basin totals and the 136-cell map density grid, plus 3,313 Para SIAGAS water points across 131 municipalities and 76 Barcarena wells. The per-well table is private and is not recomputed here. |
 | Privacy, Secret & Unfiled-IP Gate | `python3 scripts/audit_release.py` | **PASSED (0 violations)** | Scans every text file (`README`, `docs/`, `data/`, `models/`, `scripts/`, `tests/`, `.svg`) for local macOS paths, API keys, private keys, unfiled hardware markers, private company dossiers, internal SMTP/auth symbols, and single-founder phrasing. |
 | Release Integrity Unit Suite | `python3 -m unittest discover -s tests -v` | **PASSED (8/8)** | Verifies reproduction script, privacy/IP audit, stoichiometric calculated-Na detection, KCl mud detection, required public artifacts, absence of the per-well screening table, absence of oil-well names in `docs/` and `data/national/`, and that the map embeds aggregated grid cells only. |
 | Horner BHT Physics Unit Suite | `python3 -m unittest discover -s models -p "test_*.py" -v` | **PASSED (5/5)** | Verifies number parsing, warming Horner regression, flat-copy trap rejection (`armadilha_agp`), inverted cooling rejection, and Harrison (1983) depth bounds. |
@@ -32,7 +32,7 @@
 | Potiguar Acu 3D Model | **451** wells, **22,232** grid cells | Spatial Cross-Validation | **24 m** median top error within <=10 km (95% CI 18–34 m); 55–70 m at 15–30 km (no validation wells >30 km); 90% PI covers **88.5%** (399/451). Southern Apodi base weak. |
 | Hydrochemistry Balance Audit | **485** pass 5% (**385** 6-ion measured); **234** <= 0.1% | Calculated / Flagged | Balance <=0.1% strongly signals Na calculated by difference; **114** formation-water candidate records, not yet reviewed by a registered professional (values were read from public documents by machine and checked against the source by the author). |
 | GRACE / G3P Regional Water | **-36 +/- 16 km3** (Urucuia, 2002–2023) | Estimated Regional | ~300 km resolution; regional scale only, cannot validate 1 km local grids. |
-| Para & Barcarena Baseline | **3,313** Para wells (**76** Barcarena) | Observed Public Register | 51% of Barcarena wells (39/76) lack aquifer labels; Paragominas 2012 RIMAS station uninstalled. Proves monitoring gap only. |
+| Para & Barcarena Baseline | **3,313** Para water points (**76** Barcarena wells) | Observed Public Register | 51% of Barcarena wells (39/76) lack aquifer labels; Paragominas 2012 RIMAS station uninstalled. Proves monitoring gap only. |
 
 ---
 
